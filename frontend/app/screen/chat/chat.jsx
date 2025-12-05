@@ -60,8 +60,8 @@ export default function ChatScreen() {
   React.useEffect(() => {
     const testConnection = async () => {
       try {
-        console.log(`🧪 Testing backend connection to: ${API_BASE}`);
-        console.log(`📱 Platform: ${Platform.OS}`);
+        console.log(`Testing backend connection to: ${API_BASE}`);
+        console.log(`Platform: ${Platform.OS}`);
         
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 5000);
@@ -76,17 +76,17 @@ export default function ChatScreen() {
         
         if (response.ok) {
           const data = await response.json();
-          console.log("✅ Backend connection successful:", data);
+          console.log("Backend connection successful:", data);
           if (data.semantic_search_available) {
-            console.log("🤖 Semantic search is available");
+            console.log("Semantic search is available");
           } else {
-            console.log("⚠️ Semantic search not available");
+            console.log("Semantic search not available");
           }
         } else {
-          console.log("❌ Backend connection failed:", response.status);
+          console.log("Backend connection failed:", response.status);
         }
       } catch (error) {
-        console.log("❌ Backend connection error:", error.message);
+        console.log("Backend connection error:", error.message);
       }
     };
     
@@ -96,17 +96,17 @@ export default function ChatScreen() {
   }, []);
 
   const send = async () => {
-    console.log("🚀 SEND FUNCTION CALLED!");
+    console.log("SEND FUNCTION CALLED!");
     console.log("Draft content:", draft);
 
     if (!draft.trim()) {
-      console.log("❌ Empty draft, returning early");
+      console.log("Empty draft, returning early");
       return;
     }
 
     // Prevent multiple concurrent requests
     if (isLoading) {
-      console.log("⏳ Already loading, ignoring send");
+      console.log("Already loading, ignoring send");
       return;
     }
 
@@ -117,7 +117,7 @@ export default function ChatScreen() {
     const userMsgId = generateUniqueId();
     const loadingMsgId = generateUniqueId();
     const userMsg = { id: userMsgId, text: userQuery, mine: true };
-    const loadingMsg = { id: loadingMsgId, text: "🤔 Thinking...", mine: false };
+    const loadingMsg = { id: loadingMsgId, text: "Thinking...", mine: false };
     
     setMessages(prev => [loadingMsg, userMsg, ...prev]);
     
@@ -180,11 +180,11 @@ export default function ChatScreen() {
 
       if (data.response) {
         chatbotReply = data.response;
-        console.log("✅ Using backend AI response");
+        console.log("Using backend AI response");
       }
       else {
         chatbotReply = "Sorry, I couldn't process your request. Please try again.";
-        console.log("❌ No response field found in backend data");
+        console.log("No response field found in backend data");
       }
       
       console.log("Final chatbot reply:", chatbotReply);
@@ -197,7 +197,7 @@ export default function ChatScreen() {
       );
       
     } catch (error) {
-      console.error("❌ API call failed:", error);
+      console.error("API call failed:", error);
       
       let errorMessage = "Sorry, I'm having trouble connecting to the server. ";
       

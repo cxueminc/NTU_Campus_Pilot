@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from .database import get_db, Facility
 from dotenv import load_dotenv
 
-# Import semantic services from app directory
+# Import semantic services
 try:
     from .openai_semantic_chat_service import OpenAISemanticChatService as SemanticChatService
     from .vector_db_service import FacilityVectorDB
@@ -51,7 +51,7 @@ if SEMANTIC_SEARCH_AVAILABLE:
 # ============================================================================
 
 class ChatMessage(BaseModel):
-    role: str  # "user" or "assistant"
+    role: str  # user or assistant
     content: str
 
 class ChatRequest(BaseModel):
@@ -65,10 +65,10 @@ class LoadFacilitiesResponse(BaseModel):
     vector_db_initialized: bool
 
 class VectorStatsResponse(BaseModel):
-    total_documents: int  # Changed from total_facilities to match test expectations
-    collections: str      # Changed from collection_name to match test expectations  
+    total_documents: int  
+    collections: str       
     is_available: bool
-    sample_documents: Optional[List[str]] = []  # Added for test compatibility
+    sample_documents: Optional[List[str]] = [] 
 
 # ============================================================================
 # API Endpoints
@@ -159,9 +159,9 @@ def load_facilities_to_vector_db(db: Session = Depends(get_db)):
                 'building': facility.building,
                 'floor': facility.floor,
                 'attrs': facility.attrs or {},
-                'open_days': facility.open_days or [],
-                'open_time': str(facility.open_time) if facility.open_time else None,
-                'close_time': str(facility.close_time) if facility.close_time else None,
+                #'open_days': facility.open_days or [],
+                #'open_time': str(facility.open_time) if facility.open_time else None,
+                #'close_time': str(facility.close_time) if facility.close_time else None,
                 'unit_number': facility.unit_number,
                 'map_url': facility.map_url
             }
@@ -262,7 +262,7 @@ def get_facility_by_id(facility_id: int, db: Session = Depends(get_db)):
         facility_dict = {
             'id': facility.id,
             'name': facility.name,
-            'type': facility.type.replace('_', ' '),  # Replace underscores with spaces
+            'type': facility.type.replace('_', ' '),
             'building': facility.building,
             'floor': facility.floor,
             'attrs': facility.attrs or {},
@@ -308,7 +308,6 @@ def get_chromadb_contents():
         # Get all documents
         results = collection.get()
         
-        # Format for API response
         documents = []
         for i, doc_id in enumerate(results['ids']):
             doc_info = {

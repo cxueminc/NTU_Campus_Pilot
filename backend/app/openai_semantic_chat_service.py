@@ -1,14 +1,14 @@
 """
-OpenAI GPT-4 Powered Semantic Chat Service for NTU Facilities
-Replaces Ollama with OpenAI GPT-4 for better response quality
+OpenAI GPT-4o Powered Semantic Chat Service for NTU Facilities
 """
 
 from typing import List, Dict, Any, Optional
-import json
+from datetime import datetime
 import os
 from openai import OpenAI
 from dotenv import load_dotenv
 from .vector_db_service import FacilityVectorDB
+
 
 class OpenAISemanticChatService:
     def __init__(self):
@@ -19,7 +19,6 @@ class OpenAISemanticChatService:
         self.vector_db = FacilityVectorDB()
         
         # Initialize OpenAI client
-        # Make sure to set your OPENAI_API_KEY environment variable
         api_key = os.getenv('OPENAI_API_KEY')
         if not api_key:
             raise ValueError(
@@ -28,31 +27,29 @@ class OpenAISemanticChatService:
             )
         
         self.openai_client = OpenAI(api_key=api_key)
-        print("🤖 OpenAI GPT-4 client initialized")
+        print("OpenAI GPT-4o client initialized")
         
-    def process_query(self, user_query: str, max_results: int = 5, conversation_history: List[Dict] = None) -> Dict[str, Any]:
-        """Process user query using semantic search + OpenAI GPT-4 with conversation context"""
+    def process_query(self, user_query: str, max_results: int = 20, conversation_history: List[Dict] = None) -> Dict[str, Any]:
+        """Process user query using semantic search + OpenAI GPT-4o with conversation context"""
         
-        print(f"💬 Processing query with OpenAI GPT-4: '{user_query}'")
+        print(f"Processing query with OpenAI GPT-4o: '{user_query}'")
         if conversation_history:
-            print(f"📝 Conversation history: {len(conversation_history)} previous messages")
+            print(f"Conversation history: {len(conversation_history)} previous messages")
         
-        # Step 1: Extract day information from enhanced query
+        # Extract day information from enhanced query
         query_day = self._extract_day_from_query(user_query)
-        
-        # Step 2: Semantic search in vector database using enhanced query
+
+        # Semantic search in vector database using enhanced query
         semantic_results = self.vector_db.semantic_search(
             query=user_query, 
-            n_results=max_results * 3  # Get more candidates for better filtering
+            n_results=max_results
         )
 
-        print(f"🔍 Retrieved {semantic_results} initial semantic search results")
-
-        # Step 3: Generate conversational response using OpenAI GPT-4 with conversation context
+        # Generate conversational response using OpenAI GPT-4 with conversation context
         try:
             response = self._generate_openai_response_with_context(user_query, semantic_results, query_day, conversation_history) 
         except Exception as e:
-            print(f"⚠️  Error generating OpenAI response: {e}")
+            print(f"Error generating OpenAI response: {e}")
             response = self._generate_fallback_response_with_context(user_query, semantic_results, conversation_history)
 
         return {
@@ -77,241 +74,17 @@ class OpenAISemanticChatService:
             'friday': 'Friday', 'fri': 'Friday',
             'saturday': 'Saturday', 'sat': 'Saturday',
             'sunday': 'Sunday', 'sun': 'Sunday',
-            'weekend': 'Weekend', 'weekends': 'Weekend',
-            'weekday': 'Weekday', 'weekdays': 'Weekday'
+            'weekend': 'Weekend', 'weekends': 'Weekend', 'wkend': 'Weekend', 'wkends': 'Weekend',
+            'weekday': 'Weekday', 'weekdays': 'Weekday', 'wkday': 'Weekday', 'wkdays': 'Weekday'
         }
         
         # Check for day mentions in query
         for day_variant, standard_day in day_mapping.items():
             if day_variant in query_lower:
-                print(f"🗓️  Detected day: {standard_day} from query")
+                print(f"Detected day: {standard_day} from query")
                 return standard_day
         
         return None
-    
-    # def _filter_relevant_results(self, results: List[Dict], query: str, query_day: str = None) -> List[Dict]:
-        """Apply intelligent relevance filtering based on distance, query analysis, and day availability"""
-        
-        # For debugging: show all distances
-        for r in results[:5]:
-            print(f"Debug: {r.get('name', 'Unknown')} ({r.get('type', 'unknown')}) - Distance: {r.get('distance', 0):.3f}")
-        
-        # Step 1: Remove duplicates based on facility name and type
-        unique_facilities = self._remove_duplicate_facilities(results, query_day)
-        
-        # Step 2: Apply distance-based filtering
-        query_lower = query.lower()
-        
-        # Dynamic distance threshold based on query type
-        if any(word in query_lower for word in ['study', 'quiet', 'library', 'work']):
-            # For study queries, be more selective
-            max_distance = 1.4
-            # Prefer study areas and libraries
-            study_types = ['study_area', 'study area', 'library']
-            relevant = []
-            for r in unique_facilities:
-                if r.get('distance', float('inf')) <= max_distance:
-                    facility_type = r.get('type', '').replace('_', ' ').lower()
-                    # Boost study-related facilities
-                    if any(st in facility_type for st in study_types):
-                        relevant.append(r)
-                    elif r.get('distance', float('inf')) <= 1.2:  # Only very close matches for non-study facilities
-                        relevant.append(r)
-        elif any(word in query_lower for word in ['eat', 'food', 'hungry', 'meal', 'lunch', 'dinner', 'breakfast']):
-            # For food queries, prioritize actual food establishments over beverages,
-            # incorporate healthy-food awareness and North/South Spine preference.
-            max_distance = 1.6
-
-            def is_beverage_place(name: str, ftype: str) -> bool:
-                name_l = (name or '').lower()
-                ftype_l = (ftype or '').lower()
-                beverage_keywords = [
-                    'tea', 'milk tea', 'bubble', 'boba', 'coffee', 'espresso', 'latte', 'brew', 'juice', 'smoothie',
-                    'each a cup', 'chicha', 'starbucks', 'coffee bean', 'gong cha', 'koi'
-                ]
-                return ftype_l == 'beverage' or any(k in name_l for k in beverage_keywords)
-
-            def is_food_place(name: str, ftype: str) -> bool:
-                if is_beverage_place(name, ftype):
-                    return False
-                ftype_l = (ftype or '').lower()
-                name_l = (name or '').lower()
-                food_keywords = [
-                    'food', 'restaurant', 'canteen', 'kitchen', 'cuisine', 'express', 'stall', 'noodle', 'rice',
-                    'pasta', 'soup', 'union', 'grill', 'bbq', 'hawker', 'meals', 'dining', 'bistro', 'eatery'
-                ]
-                return ftype_l == 'food' or any(k in name_l for k in food_keywords)
-
-            def healthy_score(name: str) -> int:
-                # Higher score = healthier
-                nl = (name or '').lower()
-                healthy_hits = [
-                    'soup', 'salad', 'grill', 'grilled', 'steam', 'steamed', 'bowl', 'grain', 'lean', 'yong tau foo',
-                    'subway', 'poke', 'japanese', 'mediterranean'
-                ]
-                unhealthy_hits = ['fried', 'bbq', 'burger', 'bakery', 'dessert', 'cake', 'cream']
-                score = 0
-                if any(k in nl for k in healthy_hits):
-                    score += 1
-                if any(k in nl for k in unhealthy_hits):
-                    score -= 1
-                return score
-
-            def spine_boost(building: str) -> int:
-                bl = (building or '').lower()
-                return 1 if ('north spine' in bl or 'south spine' in bl) else 0
-
-            # Filter by distance first
-            candidates = [r for r in unique_facilities if r.get('distance', float('inf')) <= max_distance]
-
-            # Keep only food places primarily
-            food_candidates = [r for r in candidates if is_food_place(r.get('name'), r.get('type'))]
-            beverage_candidates = [r for r in candidates if is_beverage_place(r.get('name'), r.get('type'))]
-
-            # Sort with custom scoring: by distance, then spine preference, then healthy if requested
-            is_healthy_query = any(word in query_lower for word in ['healthy', 'clean', 'light'])
-            def sort_key(r: Dict[str, Any]):
-                # Lower is better; use negative boosts to improve rank
-                base = r.get('distance', float('inf'))
-                boost = 0
-                boost -= 0.2 * spine_boost(r.get('building'))
-                if is_healthy_query:
-                    boost -= 0.2 * healthy_score(r.get('name'))
-                return base + boost
-
-            food_candidates.sort(key=sort_key)
-            relevant = list(food_candidates)
-
-            # Only include beverages if we have too few food choices
-            if len(relevant) < 2 and beverage_candidates:
-                beverage_candidates.sort(key=lambda r: r.get('distance', float('inf')))
-                relevant.extend(beverage_candidates[:2])  # Limit beverage suggestions
-        else:
-            # For other queries, use standard threshold
-            max_distance = 1.6
-            relevant = [r for r in unique_facilities if r.get('distance', float('inf')) <= max_distance]
-        
-        # Step 3: Apply day-based filtering if a specific day was mentioned
-        if query_day:
-            relevant = self._filter_by_day_availability(relevant, query_day)
-
-        # Sort by distance as a final stable sort
-        relevant.sort(key=lambda x: x.get('distance', float('inf')))
-
-        day_info = f" (filtered for {query_day})" if query_day else ""
-        print(f"🎯 Filtered to {len(relevant)} relevant facilities{day_info} (max_distance: {max_distance}) for query type: {query_lower[:30]}...")
-        return relevant
-    
-    # def _remove_duplicate_facilities(self, facilities: List[Dict], query_day: str = None) -> List[Dict]:
-        """Remove duplicate facilities, keeping the best match for the query day"""
-        if not facilities:
-            return []
-        
-        # Group facilities by name and type
-        facility_groups = {}
-        for facility in facilities:
-            key = (facility.get('name', ''), facility.get('type', ''))
-            if key not in facility_groups:
-                facility_groups[key] = []
-            facility_groups[key].append(facility)
-        
-        unique_facilities = []
-        
-        for (name, facility_type), group in facility_groups.items():
-            if len(group) == 1:
-                # No duplicates, add as is
-                unique_facilities.append(group[0])
-            else:
-                # Multiple entries - choose best one for query day
-                best_facility = self._select_best_facility_for_day(group, query_day)
-                if best_facility:
-                    unique_facilities.append(best_facility)
-                    print(f"🔄 Removed {len(group)-1} duplicates for {name}")
-        
-        return unique_facilities
-    
-    # def _select_best_facility_for_day(self, facilities: List[Dict], query_day: str = None) -> Dict:
-        """Select the best facility entry from duplicates based on day availability"""
-        
-        if not query_day:
-            # If no specific day, return the one with better distance or first one
-            return min(facilities, key=lambda x: x.get('distance', float('inf')))
-        
-        # Check which entries are available for the query day
-        available_for_day = []
-        
-        for facility in facilities:
-            open_days = facility.get('open_days', [])
-            open_time = facility.get('open_time')
-            close_time = facility.get('close_time')
-            
-            # If no timing info, assume open all day
-            if not open_days and not open_time and not close_time:
-                available_for_day.append(facility)
-                continue
-            
-            # If has timing but no open_days, assume available daily
-            if not open_days and (open_time or close_time):
-                available_for_day.append(facility)
-                continue
-            
-            # Check specific day availability
-            if query_day in open_days:
-                available_for_day.append(facility)
-        
-        if available_for_day:
-            # Return the best available facility (best distance)
-            return min(available_for_day, key=lambda x: x.get('distance', float('inf')))
-        else:
-            # None available for the day, don't include any
-            print(f"❌ All entries for {facilities[0].get('name', 'Unknown')} closed on {query_day}")
-            return None
-    
-    # def _filter_by_day_availability(self, facilities: List[Dict], query_day: str) -> List[Dict]:
-        """Filter facilities based on day availability"""
-        if not query_day:
-            return facilities
-        
-        available_facilities = []
-        filtered_count = 0
-        
-        for facility in facilities:
-            open_days = facility.get('open_days', [])
-            open_time = facility.get('open_time')
-            close_time = facility.get('close_time')
-            
-            # IMPORTANT: If no timing info specified, assume facility is open all day
-            if not open_days and not open_time and not close_time:
-                print(f"✅ {facility.get('name', 'Unknown')} - assumed open all day (no timing specified)")
-                available_facilities.append(facility)
-                continue
-            
-            # If only open_days is empty but has timing, include facility (might be open daily)
-            if not open_days and (open_time or close_time):
-                print(f"✅ {facility.get('name', 'Unknown')} - has timing info, assuming available on {query_day}")
-                available_facilities.append(facility)
-                continue
-            
-            # Check if facility is open on the specified day
-            is_open = False
-            
-            if query_day == 'Weekend':
-                is_open = any(day in open_days for day in ['Saturday', 'Sunday'])
-            elif query_day == 'Weekday':
-                is_open = any(day in open_days for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'])
-            else:
-                is_open = query_day in open_days
-            
-            if is_open:
-                available_facilities.append(facility)
-            else:
-                filtered_count += 1
-                print(f"🚫 Filtered out {facility.get('name', 'Unknown')} - closed on {query_day}")
-        
-        if filtered_count > 0:
-            print(f"📅 Day filtering: {filtered_count} facilities filtered out for {query_day}")
-        
-        return available_facilities
     
     def _generate_openai_response_with_context(self, query: str, facilities: List[Dict], query_day: Optional[str] = None, conversation_history: List[Dict] = None) -> str:
         
@@ -319,7 +92,7 @@ class OpenAISemanticChatService:
 
         conversation_context = ""
         
-        # Build conversation context for GPT-4
+        # Build conversation context
         if conversation_history:
             recent_messages = conversation_history[-4:]  # Last 4 messages for context
             context_parts = []
@@ -338,15 +111,15 @@ class OpenAISemanticChatService:
                 f"Type: {facility.get('type', 'Unknown')}",
                 f"Building: {facility.get('building', 'Unknown')}",
                 f"Unit Number: {facility.get('unit_number', 'Unknown')}",
-                f"Open Time: {facility.get('open_time', 'N/A')}",
-                f"Close Time: {facility.get('close_time', 'N/A')}",
-                f"Open Days: {', '.join(facility.get('open_days', [])) if facility.get('open_days') else 'N/A'}",
+                #f"Open Time: {facility.get('open_time', 'N/A')}",
+                #f"Close Time: {facility.get('close_time', 'N/A')}",
+                #f"Open Days: {', '.join(facility.get('open_days', [])) if facility.get('open_days') else 'N/A'}",
                 f"map_url: {facility.get('map_url', 'Not Found')}"
             ]
             
             attrs = facility.get('attrs', {})
             if attrs:
-                airconditioned = attrs.get('airconditioned', 'Unknown')
+                airconditioned = attrs.get('aircon', 'Unknown')
                 details.append(f"Aircon: {airconditioned}")
                 
                 booking = attrs.get('booking_required', 'Unknown')
@@ -384,11 +157,32 @@ class OpenAISemanticChatService:
 
                 healthy_options_available = attrs.get('healthy_options_available', 'N/A')
                 details.append(f"Healthy Option Available: {healthy_options_available}")
-            
+                
+                booking_link = facility.get("attrs", {}).get("booking_link", "")
+                if booking_link:
+                    details.append(f"booking_link: {booking_link}")
+        
+            weekday = attrs.get('weekday', {})
+            weekend = attrs.get('weekend', {})
+            saturday = attrs.get('saturday', {})
+
+            if weekday or weekend or saturday:
+                if weekday:
+                    details.append(f"Weekday hours: {weekday.get('open', 'N/A')}–{weekday.get('close', 'N/A')}")
+                if weekend:
+                    details.append(f"Weekend hours: {weekend.get('open', 'N/A')}–{weekend.get('close', 'N/A')}")
+                if saturday:
+                    details.append(f"Saturday hours: {saturday.get('open', 'N/A')}–{saturday.get('close', 'N/A')}")
+            else:
+                details.append(f"Open Time: {facility.get('open_time', 'N/A')}")
+                details.append(f"Close Time: {facility.get('close_time', 'N/A')}")
+    
             facility_details.append(" | ".join(details))
+            
         facilities_context = "\n".join(facility_details) if facility_details else "No specific facilities found."
 
-        system_prompt = f"""You are an intelligent NTU Singapore campus assistant with access to comprehensive knowledge from multiple domains. Provide seamless, unified recommendations by combining database results with your general knowledge about NTU and nutrition science. Avoid claiming specific outlet names or canteen numbers unless they appear in the provided facility list.
+        system_prompt = f"""You are an intelligent NTU Singapore campus assistant with access to comprehensive knowledge from multiple domains. Provide seamless, unified recommendations 
+        by combining database results with your general knowledge about NTU and nutrition science. Avoid claiming specific outlet names or canteen numbers unless they appear in the provided facility list.
 
             Context: Facilities (result from semantic search): {facilities_context} and previous conversation context: {conversation_context}
 
@@ -396,7 +190,7 @@ class OpenAISemanticChatService:
             • Database results + NTU campus knowledge + General domain expertise
             • Apply your knowledge of nutrition, food science, study habits, facilities management
             • Use your understanding of what makes food healthy/unhealthy, good study environments, etc.
-            • Give ONE coherent response - don't separate sources or mention where information came from
+            • Give ONE coherent response, don't separate sources or mention where information came from
             • Prioritize QUALITY, HEALTH, and RELEVANCE over just using available data
             ENHANCED ANALYSIS WITH GENERAL KNOWLEDGE:
             1. **Food Classification & Prioritization Intelligence**:
@@ -409,7 +203,7 @@ class OpenAISemanticChatService:
             - Consider nutritional value, preparation methods, and ingredients
             - Use your knowledge of dietary restrictions (halal, vegetarian, gluten-free)
 
-            2. **NTU Campus Knowledge Integration (safe usage)**:
+            2. **NTU Campus Knowledge Integration**:
             - North Spine and South Spine are key hubs with multiple amenities and eateries
             - Prefer options in North/South Spine when making meal recommendations if suitable
             - Use general campus knowledge (e.g., main spines often have food courts/restaurants),
@@ -423,13 +217,14 @@ class OpenAISemanticChatService:
             - Apply knowledge of peak hours, crowd management, facility maintenance
 
             4. **Day-Based Intelligence**:
-            - Only suggest facilities that are actually open on the specified day
-            - Completely ignore closed facilities - don't mention them at all
+            - If user specifies a day, only suggest facilities that are actually open on that day else assume current day
+            - Facilities (result from semantic search) will include the day and time the facility is open so based on that completely ignore closed facilities 
+            - don't mention them at all unless user specifies a day that they want to know about
             - Show only operating hours relevant to the queried day
 
             RESPONSE REQUIREMENTS:
             • Give seamless, integrated recommendations using all your knowledge domains
-            • Don't say "from database" or "from my knowledge" - just give the best expert advice
+            • Don't say "from database" or "from my knowledge", just give the best expert advice
             • Only name facilities that are in the AVAILABLE FACILITIES list; if using general knowledge, speak in categories (e.g., "food court options", "study pods")
             • Apply your general knowledge to critically evaluate database suggestions
             • Lead with the most appropriate recommendations based on quality and suitability
@@ -437,8 +232,16 @@ class OpenAISemanticChatService:
             • Completely ignore inappropriate or closed facilities
             • For food queries: Prioritize actual FOOD places over beverage shops
             • Sound natural and conversational like a knowledgeable friend helping out
-            • **If a facility includes a `map_url` (navigation link), include it in your response as a clickable link at the end of that facility’s description (e.g., “📍 [View on map](https://maps.ntu.edu.sg/...)”).**
-            • Do not fabricate links; only include them when the `map_url` field is provided.
+            • **If a facility includes a `map_url` (navigation link), include it in your response as a clickable link at the end of that facility’s description (e.g., “[View on map](https://maps.ntu.edu.sg/...)”).**
+            • **If a facility has a `booking_link` and `booking_required` is true, include a clickable link for booking (e.g., “[Book here](https://libcalendar.ntu.edu.sg/...)”).**
+            • Do not fabricate links; only include them when the `map_url` or `booking_link` field is provided.
+            • When describing facilities, include links neatly:
+                - “[Book here](https://...)” for booking links
+                - “[View on map](https://...)” for navigation links
+            • Only show these if the data is provided.
+            • Use Markdown format so links are clickable.
+            • Place links at the end of each facility description.
+            • When both links are available, display them together neatly at the end of that facility’s description (map first, then booking link)
 
             Today's Context: {query_day if query_day else 'Current day'} - only show information relevant to this day."""
         
@@ -446,19 +249,19 @@ class OpenAISemanticChatService:
 
         try:
             response = self.openai_client.chat.completions.create(
-                model="gpt-4",
+                model="gpt-4o",
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": query}
                 ],
                 temperature=0.7,
-                max_tokens=500
+                max_tokens=1800
             )
             
             return response.choices[0].message.content.strip()
             
         except Exception as e:
-            print(f"❌ OpenAI API Error: {e}")
+            print(f"OpenAI API Error: {e}")
             return self._generate_fallback_response_with_context(query, facilities, conversation_history)
     
     def _generate_fallback_response_with_context(self, query, facilities, conversation_history):
@@ -500,7 +303,7 @@ class OpenAISemanticChatService:
         
         # Add to vector database
         self.vector_db.add_facilities(processed_facilities)
-        print(f"✅ Successfully loaded {len(processed_facilities)} facilities with OpenAI integration")
+        print(f"Successfully loaded {len(processed_facilities)} facilities with OpenAI integration")
         
         return {
             "message": f"Loaded {len(processed_facilities)} facilities into vector database",
@@ -509,5 +312,5 @@ class OpenAISemanticChatService:
         }
 
 
-# For backward compatibility, create an alias
+# For backward compatibility
 SemanticChatService = OpenAISemanticChatService

@@ -1,5 +1,3 @@
-# Add this to your existing database.py or create a new models.py
-
 from sqlalchemy import Column, Integer, String, Boolean, Text, JSON, DateTime, ForeignKey
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.ext.declarative import declarative_base
@@ -7,6 +5,23 @@ from datetime import datetime
 import uuid
 
 Base = declarative_base()
+
+# class Facility(Base):
+#     __tablename__ = "facilities"
+#     __table_args__ = {'schema': 'core'}
+
+#     id = Column(Integer, primary_key=True)
+#     code = Column(String)
+#     name = Column(String)
+#     type = Column(String)
+#     building = Column(String)
+#     floor = Column(Integer)
+#     attrs = Column(JSONB)
+#     map_url = Column(String)
+#     open_time = Column(String)
+#     close_time = Column(String)
+#     open_days = Column(String)
+#     unit_number = Column(String)
 
 class User(Base):
     __tablename__ = "users"
@@ -39,5 +54,5 @@ class ChatMessage(Base):
     content = Column(Text, nullable=False)
     role = Column(String, nullable=False)  # 'user' or 'assistant'
     timestamp = Column(DateTime, default=datetime.utcnow)
-    metadata = Column(JSONB, default={})  # For storing extra info like facility mentions
+    meta_data = Column(JSONB, default={})  # For storing extra info like facility mentions
     mentioned_facilities = Column(JSONB, default=[])  # Array of facility IDs

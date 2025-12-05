@@ -26,7 +26,7 @@ export const useAuth = () => {
     return () => clearTimeout(timeout);
   }, [loading]);
 
-  // Sync offline data when connection is restored (simplified)
+  // Sync offline data when connection is restored 
   const syncOfflineData = async () => {
     try {
       const pendingData = await SecureStore.getItemAsync('pendingFirestoreUser');
@@ -43,10 +43,8 @@ export const useAuth = () => {
         return;
       }
 
-      // Try to sync the data (without aggressive connection checking)
       const userDocRef = doc(db, 'users', userData.clerkId);
       
-      // Just try the operation - if it fails, it fails quietly
       await setDoc(userDocRef, {
         email: userData.email,
         emailVerified: true,
@@ -64,14 +62,12 @@ export const useAuth = () => {
       await SecureStore.deleteItemAsync('pendingUserData');
 
     } catch (error) {
-      // Don't log errors aggressively - just note that sync will be retried later
       console.log('Firestore: Sync postponed, will retry later');
     }
   };
 
-  // Monitor connection changes and sync when online (simplified)
+  // Monitor connection changes and sync when online
   useEffect(() => {
-    // Only try to sync offline data once on mount, don't monitor continuously
     const initializeOfflineSync = async () => {
       try {
         const pendingData = await SecureStore.getItemAsync('pendingFirestoreUser');
@@ -84,12 +80,12 @@ export const useAuth = () => {
       }
     };
 
-    // Reduce delay to make app feel faster
+    // Reduce delay 
     const timer = setTimeout(initializeOfflineSync, 2000);
     return () => clearTimeout(timer);
   }, []);
 
-  // Background function to fetch user profile without blocking UI
+  // Background function to fetch user profile
   const fetchUserProfileInBackground = async (userId) => {
     try {
       console.log('Fetching user profile in background...');
@@ -100,9 +96,8 @@ export const useAuth = () => {
         console.log('User profile found and loaded');
         setUserProfile(userDoc.data());
       } else {
-        console.log('No user profile found in Firestore - user needs to complete signup process');
+        console.log('No user profile found in Firestore, user needs to complete signup process');
         setUserProfile(null);
-        // Do NOT sign out Clerk user if Firestore profile is missing
       }
     } catch (error) {
       console.log('Background profile fetch failed:', error.message);
@@ -117,32 +112,28 @@ export const useAuth = () => {
       console.log('Clerk: State check - userLoaded:', userLoaded, 'signUpLoaded:', signUpLoaded);
 
       try {
-        // Check if there's an active signup session (user just signed up)
+        // Check if there's an active signup session
         if (signUp && signUp.status === 'missing_requirements') {
           console.log('Clerk: Signup session active, user needs verification');
           setUserProfile(null);
-          setUnverifiedUser(signUp); // Use signUp object as unverified user
-          setLoading(false); // Stop loading immediately for signup flow
+          setUnverifiedUser(signUp); 
+          setLoading(false);
         }
         // Check for verified user
         else if (user && user.emailAddresses[0]?.verification?.status === 'verified') {
           console.log('Clerk: User verified, will fetch profile in background');
-          
-          // Set loading to false immediately, fetch profile in background
           setLoading(false);
-          
-          // Fetch user profile from Firestore in background (don't block UI)
           fetchUserProfileInBackground(user.id);
         }
         else {
           console.log('Clerk: No authenticated user, showing auth screens');
           setUserProfile(null);
           setUnverifiedUser(null);
-          setLoading(false); // Stop loading immediately
+          setLoading(false);
         }
       } catch (error) {
         console.error('Error in auth state change:', error);
-        setLoading(false); // Always stop loading on error
+        setLoading(false);
       }
     };
 
@@ -153,11 +144,9 @@ export const useAuth = () => {
     try {
       console.log('Clerk: Starting signup process');
       
-      // If there's already a user signed in, sign them out first
       if (user) {
         console.log('Clerk: User already signed in, signing out first');
         await signOut();
-        // Wait a moment for the sign out to complete
         await new Promise(resolve => setTimeout(resolve, 1000));
       }
       
@@ -182,7 +171,6 @@ export const useAuth = () => {
       console.log('Clerk: Email verification sent');
 
       // Store pending user data for later database save
-      // We'll save to Firestore only after email verification
       try {
         await SecureStore.setItemAsync('pendingUserData', JSON.stringify({
           firstName,
@@ -199,7 +187,6 @@ export const useAuth = () => {
     } catch (error) {
       console.error('Clerk signup error:', error);
       
-      // Handle "already signed in" error specifically
       if (error.message.includes('already signed in')) {
         console.log('Clerk: Handling already signed in error - clearing session');
         try {
@@ -247,7 +234,6 @@ export const useAuth = () => {
     catch (error) {
       console.error('Clerk signin error:', error);
 
-      // Transform Clerk errors to user-friendly messages
       let errorMessage = error.message;
       
       if (error.errors && error.errors.length > 0) {
@@ -277,8 +263,7 @@ export const useAuth = () => {
       if (result.status === 'complete') {
         console.log('Clerk: Email verification successful');
         
-        // Save user to Firestore in the background - don't wait for it
-        // This prevents delays in the UI while still saving the user data
+        // Save user to Firestore in the background
         savePendingUserToFirestore(result).catch(error => {
           console.error('Background save to Firestore failed:', error);
         });
@@ -295,10 +280,9 @@ export const useAuth = () => {
     }
   };
 
-  // Background function to save user data - doesn't block verification completion
+  // Background function to save user data
   const savePendingUserToFirestore = async (result) => {
     try {
-      // Skip connection check - just try the operation and handle errors
       console.log('Firestore: Attempting to save user data...');
 
       let pendingData = {};
@@ -315,13 +299,11 @@ export const useAuth = () => {
 
       const userDocRef = doc(db, 'users', result.createdUserId);
       await setDoc(userDocRef, {
-        // Only store essential app-specific data, let Clerk handle the rest
         clerkId: result.createdUserId,
         email: result.emailAddress,
         emailVerifiedAt: new Date(),
         createdAt: new Date(pendingData.createdAt) || new Date(),
         verificationMethod: 'clerk',
-        // App-specific fields for future features
         preferences: {
           chatHistory: [],
           favoriteLocations: [],
@@ -344,13 +326,11 @@ export const useAuth = () => {
         console.log('Could not reload user profile, will retry later:', error.message);
       }
 
-      // Clean up any pending sync data
       await SecureStore.deleteItemAsync('pendingFirestoreUser');
       
     } catch (firestoreError) {
       console.log('Firestore: Save failed, storing for later sync:', firestoreError.message);
       
-      // Store for later retry if save failed (but don't spam logs)
       try {
         await SecureStore.setItemAsync('pendingFirestoreUser', JSON.stringify({
           clerkId: result.createdUserId,
@@ -403,7 +383,7 @@ export const useAuth = () => {
     }
   };
 
-  // Function to handle the "already signed in" state mismatch
+  // Handle the "already signed in" state mismatch
   const resetAuthState = async () => {
     try {
       console.log('Resetting authentication state...');
@@ -432,8 +412,7 @@ export const useAuth = () => {
     verifyEmail,
     resendVerificationEmail,
     logout,
-    resetAuthState, // For handling auth state mismatches
-    // Legacy compatibility
+    resetAuthState,
     verifyEmailWithCode: verifyEmail,
   };
 };

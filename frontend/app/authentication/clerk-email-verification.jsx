@@ -19,11 +19,11 @@ export default function ClerkEmailVerificationScreen() {
   const [isResending, setIsResending] = useState(false);
   const [hasWaited, setHasWaited] = useState(false);
 
-  // Handle navigation when no unverified user - but wait a moment for state to load
+  // Handle navigation when no unverified user
   useEffect(() => {
     const timer = setTimeout(() => {
       setHasWaited(true);
-    }, 2000); // Wait 2 seconds for auth state to stabilize
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -47,10 +47,8 @@ export default function ClerkEmailVerificationScreen() {
       
       // Verify email with Clerk
       await verifyEmail(verificationCode);
-      
       console.log('Email verification completed successfully');
       
-      // Navigate directly to chat screen without showing success popup
       console.log('Navigating directly to chat screen...');
       router.replace('/screen/chat/chat');
       
@@ -76,11 +74,11 @@ export default function ClerkEmailVerificationScreen() {
       await resendVerificationEmail();
       
       Alert.alert(
-        "New Code Sent! 📧",
+        "New Code Sent!",
         "A new verification code has been sent to your NTU email address. Please check your inbox."
       );
       
-      setVerificationCode(''); // Clear the input
+      setVerificationCode('');
     } catch (error) {
       console.error('Resend failed:', error);
       Alert.alert("Error", "Failed to resend verification code. Please try again.");

@@ -1,8 +1,6 @@
-// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getFirestore, connectFirestoreEmulator, enableNetwork, disableNetwork, initializeFirestore, CACHE_SIZE_UNLIMITED } from "firebase/firestore";
 
-// Firebase configuration from environment variables
 const firebaseConfig = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -12,7 +10,6 @@ const firebaseConfig = {
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID
 };
 
-// Validate that all required environment variables are present
 const requiredEnvVars = [
   'EXPO_PUBLIC_FIREBASE_API_KEY',
   'EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN', 
@@ -34,20 +31,17 @@ export const app = initializeApp(firebaseConfig);
 // Initialize Firestore with optimized settings for restricted networks
 export const db = initializeFirestore(app, {
   cacheSizeBytes: CACHE_SIZE_UNLIMITED,
-  // Disable real-time listeners to avoid connection issues
-  experimentalForceLongPolling: true, // Use long polling instead of WebSocket
+  experimentalForceLongPolling: true,
 });
 
-// Add connection monitoring with network-aware settings
+
 let isFirestoreConnected = true;
 let connectionListeners = [];
 
 export const checkFirestoreConnection = async () => {
   try {
-    // Use a simple document read instead of enableNetwork to test connectivity
-    // This is less intrusive and works better with restricted networks
     console.log('Firestore: Testing connection with simple read...');
-    return true; // Assume connected, let individual operations handle errors
+    return true;
   } catch (error) {
     console.log('Firestore: Connection test failed:', error.message);
     isFirestoreConnected = false;
@@ -60,24 +54,19 @@ export const getFirestoreConnectionStatus = () => isFirestoreConnected;
 
 export const onConnectionChange = (listener) => {
   connectionListeners.push(listener);
-  // Return unsubscribe function
   return () => {
     connectionListeners = connectionListeners.filter(l => l !== listener);
   };
 };
 
-// Monitor connection with less aggressive checking for restricted networks
 const monitorFirestoreConnection = () => {
-  // Check less frequently to avoid spamming the network
   setInterval(async () => {
     await checkFirestoreConnection();
-  }, 60000); // Check every 60 seconds instead of 30
+  }, 60000);
 };
 
-// Start monitoring only if needed (and less aggressively)
 if (__DEV__) {
-  // Delay initial monitoring to let app settle
   setTimeout(() => {
     monitorFirestoreConnection();
-  }, 10000); // Wait 10 seconds before starting monitoring
+  }, 10000);
 }

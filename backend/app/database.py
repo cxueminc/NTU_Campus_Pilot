@@ -16,8 +16,8 @@ Base = declarative_base()
 
 
 class Facility(Base):
-    __tablename__ = "facilities"         # Table name
-    __table_args__ = {'schema': 'core'}  # Schema name
+    __tablename__ = "facilities"        
+    __table_args__ = {'schema': 'core'}
 
     id = Column(Integer, primary_key=True, index=True)
     code = Column(Text, nullable=True)
@@ -25,8 +25,8 @@ class Facility(Base):
     type = Column(Text, nullable=False, index=True)
     building = Column(Text, nullable=True, index=True)
     floor = Column(Integer, nullable=True)
-    attrs = Column(JSONB, nullable=True)  # Using JSONB for better performance
-    geom = Column(String, nullable=True)  # USER-DEFINED type, treating as string for now
+    attrs = Column(JSONB, nullable=True)
+    geom = Column(String, nullable=True)
     open_time = Column(Time, nullable=True)
     close_time = Column(Time, nullable=True)
     open_days = Column(ARRAY(String), nullable=True)
@@ -34,10 +34,9 @@ class Facility(Base):
     map_url = Column(Text, nullable=True)
 
     class Config:
-        from_attributes = True  # For Pydantic v2 compatibility
+        from_attributes = True 
 
 
-# Dependency to get database session
 def get_db():
     db = SessionLocal()
     try:

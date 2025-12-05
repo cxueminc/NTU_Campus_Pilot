@@ -38,7 +38,7 @@ export default function ResetPasswordVerificationScreen() {
 
     setLoading(true);
     try {
-      // Step 1: verify the code
+      // verify the code
       const attempt = await signIn.attemptFirstFactor({
         strategy: "reset_password_email_code",
         code,
@@ -48,11 +48,10 @@ export default function ResetPasswordVerificationScreen() {
         throw new Error("Invalid or expired code.");
       }
 
-      // Step 2: set the new password
+      // set the new password
       const result = await signIn.resetPassword({ password: newPassword });
 
       if (result.status === "complete") {
-        // Step 3: optionally auto-sign-in the user
         await setActive({ session: result.createdSessionId });
         Alert.alert("Success", "Your password has been reset!");
         router.replace("/authentication/signin");

@@ -1,7 +1,6 @@
-#!/usr/bin/env python3
 """
 Start the backend server for mobile development
-This script starts the server on all interfaces so mobile devices can connect
+Starts the server on all interfaces so mobile devices can connect
 """
 
 import uvicorn
@@ -24,17 +23,17 @@ def start_server():
     """Start the FastAPI server for mobile development"""
     local_ip = get_local_ip()
     
-    print("🚀 Starting NTU Navigation Backend for Mobile Development")
+    print("Starting NTU Navigation Backend for Mobile Development")
     print("=" * 60)
-    print(f"🖥️  Local IP Address: {local_ip}")
-    print(f"🌐 Server will be accessible at:")
+    print(f"Local IP Address: {local_ip}")
+    print(f"Server will be accessible at:")
     print(f"   • Web/Local: http://127.0.0.1:8000")
     print(f"   • Mobile/Network: http://{local_ip}:8000")
     print("=" * 60)
-    print("📱 Update your frontend API_BASE to:")
+    print("Update your frontend API_BASE to:")
     print(f'   const API_BASE = "http://{local_ip}:8000";')
     print("=" * 60)
-    print("🔥 Starting server... Press Ctrl+C to stop")
+    print("Starting server... Press Ctrl+C to stop.")
     print()
     
     # Start server on all interfaces

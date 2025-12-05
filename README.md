@@ -44,10 +44,20 @@ npx expo start
 ## Backend (FastAPI)
 
 ### Setup
+first time setup:
 ```bash
 cd backend
 pip install -r requirements.txt
-uvicorn app.main:app --reload
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+or 
+
+existing:
+
+```bash
+cd backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 ### Features
@@ -86,7 +96,6 @@ Create `.env` files in both frontend and backend directories with necessary conf
 ```bash
 cd frontend
 npm test
-# Add tests for authentication and password reset flows if available
 ```
 
 #### Backend
@@ -95,26 +104,3 @@ cd backend
 python test_api.py
 python test_constraints.py
 ```
-
-## Deployment
-
-### Frontend
-- Deploy to Expo Application Services (EAS)
-- Build APK/IPA for app stores
-
-### Backend
-- Deploy to cloud platforms (AWS, GCP, Azure)
-- Use Docker for containerization
-- Set up PostgreSQL database
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests
-5. Submit a pull request
-
-## License
-
-This project is for educational purposes as part of NTU Final Year Project.

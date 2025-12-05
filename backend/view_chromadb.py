@@ -1,9 +1,3 @@
-#!/usr/bin/env python3
-"""
-View ChromaDB Contents
-Quick script to see what's stored in the vector database
-"""
-
 import sys
 import os
 sys.path.append(os.path.join(os.path.dirname(__file__), 'app'))
@@ -14,7 +8,7 @@ import json
 def view_chromadb_contents():
     """View all contents stored in ChromaDB"""
     
-    print("🗄️  ChromaDB Contents Viewer")
+    print("ChromaDB Contents Viewer")
     print("=" * 60)
     
     try:
@@ -27,8 +21,8 @@ def view_chromadb_contents():
         # Get all documents
         results = collection.get()
         
-        print(f"📊 Collection: {collection.name}")
-        print(f"📈 Total Documents: {len(results['ids'])}")
+        print(f"Collection: {collection.name}")
+        print(f"Total Documents: {len(results['ids'])}")
         print("=" * 60)
         
         # Display each document
@@ -36,28 +30,27 @@ def view_chromadb_contents():
             metadata = results['metadatas'][i-1] if results['metadatas'] else {}
             document = results['documents'][i-1] if results['documents'] else ""
             
-            print(f"\n📄 Document {i} (ID: {doc_id})")
+            print(f"\nDocument {i} (ID: {doc_id})")
             print("-" * 40)
             
             # Print metadata (facility info)
             if metadata:
-                print("🏷️  Metadata:")
+                print("Metadata:")
                 for key, value in metadata.items():
                     if value is not None:
                         print(f"   {key}: {value}")
             
-            # Print document text (searchable content)
+            # Print document text 
             if document:
-                print(f"📝 Searchable Text:")
-                print(f"   {document[:200]}{'...' if len(document) > 200 else ''}")
+                print(f"Searchable Text:")
+                print(f"{document[:200]}{'...' if len(document) > 200 else ''}")
             
             print("-" * 40)
         
-        print(f"\n✅ Successfully displayed {len(results['ids'])} documents from ChromaDB")
+        print(f"\nSuccessfully displayed {len(results['ids'])} documents from ChromaDB")
         
     except Exception as e:
-        print(f"❌ Error accessing ChromaDB: {e}")
-        print("💡 Make sure ChromaDB is initialized and contains data")
+        print(f"Error accessing ChromaDB: {e}")
 
 if __name__ == "__main__":
     view_chromadb_contents()

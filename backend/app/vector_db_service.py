@@ -1,6 +1,5 @@
 """
 Vector Database Service for NTU Facilities Semantic Search
-Uses ChromaDB for vector storage and sentence-transformers for embeddings
 """
 
 import chromadb
@@ -15,7 +14,7 @@ class FacilityVectorDB:
     def __init__(self, persist_directory: str = "./chroma_db"):
         """Initialize ChromaDB with persistent storage"""
         
-        # Initialize ChromaDB client with persistence
+        # Initialize ChromaDB 
         self.client = chromadb.PersistentClient(path=persist_directory)
         
         # Initialize sentence transformer model
@@ -31,79 +30,154 @@ class FacilityVectorDB:
     
     def create_facility_document(self, facility: Dict[str, Any]) -> str:
         """Create a rich text document for each facility for better semantic search"""
-        
-        # Extract facility information
+
         name = facility.get('name', '')
         facility_type = facility.get('type', '')
         building = facility.get('building', '')
         floor = facility.get('floor', '')
         unit = facility.get('unit_number', '')
-        
-        # Extract attributes and create readable descriptions
         attrs = facility.get('attrs', {})
-        
-        # Create attribute descriptions
+
         attribute_descriptions = []
+
+        # === Common attributes ===
         if attrs.get('aircon'):
             attribute_descriptions.append("air conditioning available")
-        if attrs.get('quiet_zone'):
-            attribute_descriptions.append("quiet study environment")
-        if attrs.get('outlet'):
-            attribute_descriptions.append("power outlets for charging devices")
-        if attrs.get('monitor'):
-            attribute_descriptions.append("computer monitors and screens")
-        if attrs.get('whiteboard'):
-            attribute_descriptions.append("whiteboard for presentations")
-        if attrs.get('projector'):
-            attribute_descriptions.append("projector for presentations")
-        if attrs.get('halal'):
-            attribute_descriptions.append("halal food options")
-        if attrs.get('vegetarian'):
-            attribute_descriptions.append("vegetarian food options")
         if attrs.get('dine_in'):
             attribute_descriptions.append("dine-in seating available")
-        if attrs.get('takeaway'):
-            attribute_descriptions.append("takeaway options")
-        
-        # Create opening hours description
-        open_days = facility.get('open_days', [])
-        open_time = facility.get('open_time', '')
-        close_time = facility.get('close_time', '')
-        
-        schedule_desc = ""
-        if open_days and open_time and close_time:
-            days_str = ", ".join(open_days)
-            schedule_desc = f"Open {days_str} from {open_time} to {close_time}"
-        
-        # Create comprehensive document
+        if attrs.get('takeaway_friendly'):
+            attribute_descriptions.append("takeaway friendly")
+        if attrs.get('healthy_options_available'):
+            attribute_descriptions.append("healthy options available")
+
+        # === FOOD FACILITIES ===
+        if facility_type == 'food':
+            if attrs.get('serves_breakfast'):
+                attribute_descriptions.append("serves breakfast")
+            if attrs.get('dietary_label'):
+                attribute_descriptions.append(f"dietary labels: {', '.join(attrs['dietary_label'])}")
+            if attrs.get('cuisine'):
+                attribute_descriptions.append(f"cuisine types: {', '.join(attrs['cuisine'])}")
+            if attrs.get('dish_style'):
+                attribute_descriptions.append(f"dish styles: {', '.join(attrs['dish_style'])}")
+
+        # === BEVERAGE FACILITIES ===
+        elif facility_type == 'beverage':
+            if attrs.get('dietary_label'):
+                attribute_descriptions.append(f"dietary labels: {', '.join(attrs['dietary_label'])}")
+            if attrs.get('beverage_types'):
+                attribute_descriptions.append(f"beverages served: {', '.join(attrs['beverage_types'])}")
+            if attrs.get('caffeine_options'):
+                attribute_descriptions.append("contains caffeinated drinks")
+            if attrs.get('caffeine_free_options'):
+                attribute_descriptions.append("offers caffeine-free drinks")
+
+        # === STUDY AREA ===
+        elif facility_type == 'study_area':
+            if attrs.get('seating'):
+                attribute_descriptions.append(f"seating types: {', '.join(attrs['seating'])}")
+            if attrs.get('capacity'):
+                attribute_descriptions.append(f"capacity: {attrs['capacity']} people")
+            if attrs.get('quiet_policy'):
+                attribute_descriptions.append(f"quiet policy: {attrs['quiet_policy']}")
+            if attrs.get('booking_required'):
+                attribute_descriptions.append("booking required or reservation needed")
+            if attrs.get('amenities'):
+                attribute_descriptions.append(f"amenities: {', '.join(attrs['amenities'])}") 
+
+        # === DISCUSSION AREA ===
+        elif facility_type == 'discussion_area':
+            if attrs.get('capacity'):
+                attribute_descriptions.append(f"capacity: {attrs['capacity']} people")
+            if attrs.get('power_outlets'):
+                attribute_descriptions.append("power outlets available")
+            if attrs.get('equipment'):
+                attribute_descriptions.append(f"equipment: {', '.join(attrs['equipment'])}")
+            if attrs.get('booking_required'):
+                attribute_descriptions.append("booking required or reservation needed")
+
+        # === TOILET ===
+        elif facility_type == 'toilet':
+            gender_info = []
+            if attrs.get('gents'):
+                gender_info.append("gents")
+            if attrs.get('ladies'):
+                gender_info.append("ladies")
+            if gender_info:
+                attribute_descriptions.append(f"for {', '.join(gender_info)} use")
+            if attrs.get('handicapped'):
+                attribute_descriptions.append("accessible for handicapped users")
+            if attrs.get('shower'):
+                attribute_descriptions.append("includes shower facilities")
+
+        # Opening hours
+        # open_days = facility.get('open_days', [])
+        # open_time = facility.get('open_time', '')
+        # close_time = facility.get('close_time', '')
+        # schedule_desc = ""
+        # if open_days and open_time and close_time:
+        #     days_str = ", ".join(open_days)
+        #     schedule_desc = f"Open {days_str} from {open_time} to {close_time}"
+        attrs = facility.get('attrs', {})
+        weekday_hours = attrs.get('weekday', {})
+        weekend_hours = attrs.get('weekend', {})
+        saturday_hours = attrs.get('saturday', {})
+
+        # Flatten schedule into text
+        schedule_desc = []
+        if weekday_hours:
+            schedule_desc.append(f"Weekdays: {weekday_hours.get('open','N/A')}–{weekday_hours.get('close','N/A')}")
+        if weekend_hours:
+            schedule_desc.append(f"Saturday: {weekend_hours.get('open','N/A')}–{weekend_hours.get('close','N/A')}")
+        if saturday_hours:
+            schedule_desc.append(f"Sunday: {saturday_hours.get('open','N/A')}–{saturday_hours.get('close','N/A')}")
+        schedule_desc = "; ".join(schedule_desc)
+
+        # Booking and map data
+        map_url = facility.get('map_url')
+        booking_link = attrs.get('booking_link')
+        booking_required = attrs.get('booking_required', False)
+
+        # Create descriptive document
         document_parts = [
             f"Facility Name: {name}",
             f"Type: {facility_type}",
-            f"Location: {building}",
+            f"Location: {building}"
         ]
-        
         if floor:
             document_parts.append(f"Floor: {floor}")
         if unit:
             document_parts.append(f"Unit: {unit}")
-        
         if attribute_descriptions:
             document_parts.append(f"Features: {', '.join(attribute_descriptions)}")
-        
         if schedule_desc:
             document_parts.append(schedule_desc)
-        
-        # Add contextual descriptions based on type
+        if map_url:
+            document_parts.append(f"Map available at: {map_url}")
+        if booking_required:
+            document_parts.append("Booking required. Reservation recommended.")
+            if booking_link:
+                document_parts.append(f"Booking link: {booking_link}")
+
+        # Contextual sentence for embedding relevance
         if facility_type == 'study_area':
-            document_parts.append("Perfect for studying, reading, research, homework, and academic work")
+            document_parts.append("Perfect for studying, reading, research, homework, and academic work.")
+            if "breakout room" in name.lower():
+                document_parts.append(
+                    "This study area is located at South Spine. It is a quiet, air-conditioned space suitable for both individual and group study. "
+                    "It allows discussions, offers power outlets, and may require booking. Ideal for students seeking a comfortable study environment."
+                )
         elif facility_type == 'discussion_area':
-            document_parts.append("Ideal for group discussions, meetings, team work, and presentations")
+            document_parts.append("Ideal for group discussions, meetings, teamwork, and presentations.")
         elif facility_type == 'food':
-            document_parts.append("Food and dining options, restaurant, meals, eating")
+            document_parts.append("Food and dining options, restaurant, meals, eating.")
         elif facility_type == 'beverage':
-            document_parts.append("Drinks, coffee, tea, beverages, refreshments")
-        
+            document_parts.append("Drinks, coffee, tea, beverages, refreshments.")
+        elif facility_type == 'toilet':
+            document_parts.append("Restroom and hygiene facilities available.")
+
         return ". ".join(document_parts)
+
     
     def add_facilities(self, facilities: List[Dict[str, Any]]):
         """Add facilities to vector database"""
@@ -115,9 +189,12 @@ class FacilityVectorDB:
         ids = []
         
         for facility in facilities:
-            # Create semantic document
-            document = self.create_facility_document(facility)
-            documents.append(document)
+            try:
+                # Create semantic document
+                document = self.create_facility_document(facility)
+                documents.append(document)
+            except Exception as e:
+                print(f"Skipped facility {facility.get('name')} due to error: {e}")
             
             # Store complete facility data as metadata (handle None values)
             metadata = {
@@ -127,9 +204,9 @@ class FacilityVectorDB:
                 'building': str(facility.get('building') or ''),
                 'floor': str(facility.get('floor') or ''),
                 'unit_number': str(facility.get('unit_number') or ''),
-                'open_time': str(facility.get('open_time') or ''),
-                'close_time': str(facility.get('close_time') or ''),
-                'open_days': json.dumps(facility.get('open_days') or []),
+                #'open_time': str(facility.get('open_time') or ''),
+                #'close_time': str(facility.get('close_time') or ''),
+                #'open_days': json.dumps(facility.get('open_days') or []),
                 'attrs': json.dumps(facility.get('attrs') or {}),
                 'code': str(facility.get('code') or ''),
                 'map_url': str(facility.get('map_url') or '')
@@ -156,7 +233,7 @@ class FacilityVectorDB:
             n_results=n_results,
             include=['documents', 'metadatas', 'distances']
         )
-        
+        print(f"Raw search results: {results}")
         # Process results
         facilities = []
         if results['metadatas'] and results['metadatas'][0]:
@@ -171,9 +248,9 @@ class FacilityVectorDB:
                     'building': metadata['building'],
                     'floor': metadata['floor'],
                     'unit_number': metadata['unit_number'],
-                    'open_time': metadata['open_time'],
-                    'close_time': metadata['close_time'],
-                    'open_days': json.loads(metadata['open_days']),
+                    #'open_time': metadata['open_time'],
+                    #'close_time': metadata['close_time'],
+                    #'open_days': json.loads(metadata['open_days']),
                     'attrs': json.loads(metadata['attrs']),
                     'code': metadata['code'],
                     'map_url': metadata['map_url'],
@@ -189,7 +266,7 @@ class FacilityVectorDB:
         """Update a single facility in the vector database"""
         facility_id = f"facility_{facility.get('id')}"
         
-        # Create new document
+        # Create document
         document = self.create_facility_document(facility)
         
         # Create metadata
@@ -200,9 +277,9 @@ class FacilityVectorDB:
             'building': facility.get('building', ''),
             'floor': str(facility.get('floor', '')),
             'unit_number': facility.get('unit_number', ''),
-            'open_time': str(facility.get('open_time', '')),
-            'close_time': str(facility.get('close_time', '')),
-            'open_days': json.dumps(facility.get('open_days', [])),
+            #'open_time': str(facility.get('open_time', '')),
+            #'close_time': str(facility.get('close_time', '')),
+            #'open_days': json.dumps(facility.get('open_days', [])),
             'attrs': json.dumps(facility.get('attrs', {})),
             'code': facility.get('code', ''),
             'map_url': facility.get('map_url', '')
@@ -252,7 +329,6 @@ class FacilityVectorDB:
         )
         print("Vector database reset complete")
 
-# Standalone functions for easy integration
 def initialize_vector_db() -> FacilityVectorDB:
     """Initialize and return vector database instance"""
     return FacilityVectorDB()
@@ -262,8 +338,8 @@ def load_facilities_to_vector_db(vector_db: FacilityVectorDB, facilities_data: L
     vector_db.add_facilities(facilities_data)
 
 if __name__ == "__main__":
-    # Test the vector database
-    print("🧪 Testing Vector Database")
+    # Test vector database
+    print("Testing Vector Database")
     
     # Sample facility data
     sample_facilities = [
@@ -304,7 +380,7 @@ if __name__ == "__main__":
     ]
     
     for query in test_queries:
-        print(f"\n📝 Query: '{query}'")
+        print(f"\nQuery: '{query}'")
         results = vector_db.semantic_search(query, n_results=2)
         for result in results:
-            print(f"  📍 {result['name']} - Score: {result['semantic_score']:.3f}")
+            print(f"{result['name']} - Score: {result['semantic_score']:.3f}")

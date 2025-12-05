@@ -1,0 +1,150 @@
+{
+  "results": [
+    {
+      "run": 1,
+      "query": "Find study area with aircon",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For a comfortable and quiet study environment with air conditioning at NTU, consider the following options:\n\n1. **Study Area/Corner @ Lee Wee Nam Library**: This study area offers a quiet atmosphere with air conditioning and power outlets, making it ideal for focused study sessions. No booking is required. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b).\n\n2. **Arrakis - Dual Monitor**: Located in the Lee Wee Nam Library, this air-conditioned space requires booking and provides power outlets for your devices. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](https://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=11823).\n\n3. **Arrakis - Single Monitor**: Another option at the Lee Wee Nam Library with air conditioning, this area also requires booking. It's equipped with power outlets for convenience. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](https://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=11822).\n\n4. **Single Monitor**: Situated in the Lee Wee Nam Library, this area provides air conditioning and requires booking. Power outlets are available. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](https://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=11825&c=0).\n\n5. **Curved Monitor**: Also located in the Lee Wee Nam Library, this air-conditioned space requires booking and offers power outlets. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](https://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=11973&c=0).\n\nThese options provide a conducive study environment equipped with necessary amenities."
+    },
+    {
+      "run": 2,
+      "query": "Find a place that I can study and eat",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For a productive study session coupled with a healthy meal, you can consider the following options:\n\n1. **Study Area near McDonald's**: Located in the North Spine, this is a convenient spot for discussions and study. It offers power outlets, which is great if you need to charge your devices. While it is not air-conditioned, it's a good spot for group study sessions as discussion is allowed. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/94a5cc7bca8640f5a6c6d876).\n\n2. **The Crowded Bowl**: Also in the North Spine, this eatery serves a variety of healthy Asian and fusion dishes, including rice, salads, and pasta bowls. They offer vegetarian and meat-free options, making it a great choice if you're looking for a nutritious meal. It's open today until 8:00 PM. After grabbing your meal, you can head to the nearby study area for a seamless transition from dining to studying. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/bec86c3b29e24dee82b53bcd).\n\nThese options should provide a conducive environment for both studying and enjoying a healthy meal."
+    },
+    {
+      "run": 3,
+      "query": "Recommend me vegetarian food",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "If you're looking for vegetarian options on NTU campus today, here are some great choices:\n\n1. **The Crowded Bowl**: Located at North Spine, this eatery offers a variety of vegetarian-friendly dishes including rice, salad, and pasta bowls. Their dishes are not only tasty but also focus on health and nutrition, making it a great choice for a hearty vegetarian meal. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/bec86c3b29e24dee82b53bcd)\n\n2. **Mr Bean**: Also at North Spine, Mr Bean provides a selection of vegetarian options such as soy milk, pancakes, and beancurd. They serve healthy snacks and meals, perfect for a light bite or a quick meal. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/99ee632607d54ee0a87c2f5e)\n\n3. **QQ Rice**: This outlet specializes in rice rolls and bentos with vegetarian options available. Their meals are designed to be healthy and satisfying, ideal for a nutritious lunch or dinner. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/152111b63b834d5595a33e8c)\n\nThese options should provide a satisfying vegetarian experience while on campus. Enjoy your meal!"
+    },
+    {
+      "run": 4,
+      "query": "Recommend me halal food",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For halal food options on the NTU campus, you have several choices at the North Spine:\n\n1. **Subway**: If you're looking for a healthier option, Subway offers halal-certified sandwiches, salads, and wraps. They have a variety of vegetarian options and healthy choices available. Subway is open today until 9:00 PM. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/6c74fe2d76f24e95b0bc46ff).\n\n2. **McDonald's**: This outlet offers a range of halal-certified items including burgers, fries, salads, and breakfast sets. They are known for their fast food but also provide some healthier options. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/94a5cc7bca8640f5a6c6d876).\n\n3. **Popeyes**: Known for its American-style fast food, Popeyes serves halal-certified fried chicken, burgers, and other comfort foods like fries and mashed potatoes. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d33941911c7844d9b589b1b3).\n\nThese options should cater to your halal dietary needs while providing a variety of meal styles to choose from."
+    },
+    {
+      "run": 5,
+      "query": "Recommend me food near South Spine",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "At South Spine, you have a great option for a variety of meals at the South Spine Food Court. This food court offers a wide range of cuisines, including Taiwanese, Asian, local, Western, mixed, Chinese, Malay, Indian, Japanese, and Vietnamese. Whether you are in the mood for rice, noodles, grilled items, soups, or stir-fry dishes, you'll find something to satisfy your appetite. They also provide halal and vegetarian options to accommodate dietary preferences. The food court is air-conditioned and offers both dine-in and takeaway services, making it a convenient choice for a meal. It is open today from 8:00 AM to 9:00 PM. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/217b11b01aa847b1997f0d4a)."
+    },
+    {
+      "run": 6,
+      "query": "Recommend me study area near South Spine",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "If you're looking for a study area near the South Spine, you might consider exploring options in the North Spine since the immediate vicinity of South Spine is more focused on food courts and other amenities. However, the North Spine, which is not far, offers a variety of study spots.\n\nOne such place is the **Study Area near McDonald's** at the North Spine. This area allows discussions and is equipped with power outlets, making it suitable for group work or individual study sessions. While it doesn't have air conditioning, it provides a casual environment for studying. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/94a5cc7bca8640f5a6c6d876).\n\nAlternatively, you can head to the **Study Area/Corner @ Lee Wee Nam Library**. This spot is air-conditioned and maintains a quiet policy, ideal for focused individual study. It also has power outlets, ensuring your devices stay charged throughout your study session. The library is open on weekdays from 08:30 to 21:30, giving you ample time to study. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b).\n\nBoth options are great for different study needs, depending on whether you prefer a more collaborative setting or a quiet, focused environment."
+    },
+    {
+      "run": 7,
+      "query": "Recommend me a place for group discussion",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For a group discussion, you have a few great options at NTU:\n\n1. **Study Area near McDonald's**: This discussion area at the North Spine is a convenient spot for group discussions. It\u2019s equipped with power outlets, making it easy to keep your devices charged. Although it lacks air conditioning, it's a comfortable place for a casual meeting. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/94a5cc7bca8640f5a6c6d876).\n\n2. **Wooden Bench @ Level 2**: Located in the North Spine, this area is an open discussion space with power outlets available. It's a good choice if you prefer an informal setting for your group work.\n\n3. **Learning Pod in Lee Wee Nam Library**: This air-conditioned discussion area provides a quieter environment with power outlets, ideal for focused group discussions. Booking is required, so ensure you reserve a spot beforehand. It is open today from 08:30 to 21:30. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](https://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=8416&c=0).\n\n4. **Griffin Booth in Lee Wee Nam Library**: Similar to the Learning Pod, this space is also air-conditioned and requires booking, ensuring you have a reserved space for your discussions. It is available today from 08:30 to 21:30. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](http://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=8423&c=0).\n\n5. **Tardis - Video Conferencing Room in Lee Wee Nam Library**: This space is perfect for discussions that might involve remote participants, thanks to its video conferencing capabilities. It's air-conditioned and requires booking. Open today from 08:30 to 21:30. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](https://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=8442).\n\nChoose the one that best fits your needs, depending on whether you need a formal booking or a more informal gathering spot."
+    },
+    {
+      "run": 8,
+      "query": "Recommend me a place to study until late night",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For a comfortable study spot available until late in the evening today, consider the following options:\n\n1. **Learning Pod at Lee Wee Nam Library, North Spine**: This air-conditioned study area has power outlets and allows discussions, making it a great choice for group study. It requires booking, so make sure to reserve your spot in advance. It is open today from 08:30 to 21:30. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](https://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=8416).\n\n2. **Study Area/Corner at Lee Wee Nam Library, North Spine**: If you prefer a quieter environment, this area enforces a quiet policy and is also air-conditioned with power outlets. It doesn\u2019t require booking and is open today from 08:30 to 21:30. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b).\n\nBoth options provide a conducive environment for focused study with the necessary amenities."
+    },
+    {
+      "run": 9,
+      "query": "Where can I print documents",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "To print documents at NTU, you can make use of the printing services available in various locations across campus. Generally, the libraries and computer labs are equipped with printing facilities. If you're near the North or South Spine, check out computer labs or specific printing stations often located in these areas. Additionally, some Student Services Centers also offer printing services. Remember to bring your student card for access and payment."
+    },
+    {
+      "run": 10,
+      "query": "I am craving for western food",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "If you're in the mood for western food at NTU, you might want to try the outlet located at the North Spine that offers a good selection of western-style meals. They serve sandwiches, wraps, and salads, which are great if you're looking for something both tasty and healthy. This outlet is also halal-certified and offers vegetarian options, making it suitable for various dietary preferences. It's open today from 8:00 AM to 9:00 PM, so you have plenty of time to drop by for a meal. You can choose to dine-in or take away your food. \n\nHere's the location for your convenience: [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/6c74fe2d76f24e95b0bc46ff)."
+    },
+    {
+      "run": 11,
+      "query": "Find me a place to study with power outlets",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For a study area with power outlets, consider the following options:\n\n1. **Study Area near McDonald's at North Spine**: This location allows discussions and has power outlets available, making it a suitable spot for group study sessions. However, it is not air-conditioned. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/94a5cc7bca8640f5a6c6d876).\n\n2. **Study Area/Corner @ Lee Wee Nam Library, North Spine**: This air-conditioned study area offers a quiet environment with power outlets, ideal for focused individual study. It is open today from 08:30 to 21:30. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b).\n\n3. **Study Area/Breakout Room at Wee Cho Yaw Plaza, South Spine**: This air-conditioned study area allows discussions and has power outlets. Note that booking is required, so please plan ahead. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/954abdef3077437ead6c9398). [Book here](https://ntu.facilitiesbooking.com/login.aspx?force=true).\n\nThese options provide a balance of accessibility and amenities to enhance your study session."
+    },
+    {
+      "run": 12,
+      "query": "Show me food options that open after 9 p.m.",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "Based on the current information, there are no food options at NTU's North Spine that open after 9 p.m. If you're in need of a late-night meal, you might want to consider preparing something in advance or checking if there are any vending machines or convenience stores nearby that could offer snacks or quick bites. Alternatively, exploring options outside the campus might be another consideration."
+    },
+    {
+      "run": 13,
+      "query": "Recommend a place to eat that has air conditioning",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For a comfortable dining experience with air conditioning at NTU, you might want to try \"The Crowded Bowl\" located at the North Spine. This eatery offers a variety of Asian fusion and healthy options, including rice, salad, and pasta dishes. They cater to different dietary preferences with vegetarian and meat-free options available. It is open today from 08:00 to 20:00, and you can choose to dine in or take away. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/bec86c3b29e24dee82b53bcd).\n\nAnother option is \"QQ Rice,\" also at the North Spine. They offer a variety of healthy Asian fusion meals like rice rolls, bento, and porridge with vegetarian options. This place is open from 08:00 to 19:00 today and provides takeaway services. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/152111b63b834d5595a33e8c)."
+    },
+    {
+      "run": 14,
+      "query": "Recommend me a quiet place to study",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For a quiet study environment, I recommend the Study Area/Corner at Lee Wee Nam Library, located in the North Spine. This area has air conditioning, ample power outlets, and adheres to a quiet policy, making it ideal for focused study sessions. It's open today from 08:30 to 21:30. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b)."
+    },
+    {
+      "run": 15,
+      "query": "Recommend a place to eat that has air conditioning",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For a meal in an air-conditioned environment with healthy options, consider visiting The Crowded Bowl located at the North Spine. This eatery offers a variety of Asian and fusion dishes with an emphasis on healthy options. You can enjoy dishes such as rice, salad, bowls, and pasta, with vegetarian and meat-free options available. The Crowded Bowl is open today from 08:00 to 20:00 and offers both dine-in and takeaway services. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/bec86c3b29e24dee82b53bcd).\n\nAnother option is QQ Rice, also located at the North Spine. It provides a selection of Asian and fusion dishes with a focus on healthy eating, including rice rolls, bento boxes, and porridge. They offer vegetarian options and are open today from 08:00 to 19:00, with takeaway service available. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/152111b63b834d5595a33e8c)."
+    },
+    {
+      "run": 16,
+      "query": "Are there any study areas near Lecture Theatre 1A?",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "Near Lecture Theatre 1A, you have several study area options in the North Spine. Here are a few suitable ones:\n\n1. **Learning Pod** in Lee Wee Nam Library: This air-conditioned study area supports discussions and has power outlets. It requires booking, so plan ahead. It operates on weekdays from 08:30 to 21:30. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](https://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=8416)\n\n2. **Single Monitor** in Lee Wee Nam Library: Also located in the North Spine, this quiet study area is perfect for focused work and is equipped with power outlets. It is available on weekdays from 08:30 to 21:30 and requires booking. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/d12e80c7bf804a34ba648f2b) [Book here](https://libcalendar.ntu.edu.sg/spaces?lid=3368&gid=11825&c=0)\n\n3. **Study Area near McDonald's**: This discussion-friendly area does not require booking and has power outlets. It is located within the North Spine and is easily accessible. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/94a5cc7bca8640f5a6c6d876)\n\nThese options should provide a convenient and conducive environment for your study needs near Lecture Theatre 1A."
+    },
+    {
+      "run": 17,
+      "query": "Recommend a place to eat that has air conditioning",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For a meal with air conditioning, you might consider visiting \"The Crowded Bowl\" located at the North Spine. They offer a variety of healthy, Asian fusion dishes, including rice, salad, bowl, and pasta options. They have vegetarian and meat-free options, making it a great choice if you're looking for a healthier meal. The Crowded Bowl is open today from 08:00 to 20:00, and you can enjoy your meal via dine-in or takeaway. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/bec86c3b29e24dee82b53bcd).\n\nAnother option is \"QQ Rice,\" also located at the North Spine. They specialize in Asian and fusion cuisine, offering healthy options such as rice rolls, bento, and porridge. They are open today from 08:00 to 19:00 and provide takeaway service. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/152111b63b834d5595a33e8c)."
+    },
+    {
+      "run": 18,
+      "query": "Show me food options that are open at 1 p.m.",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "At 1 p.m., you have several food options available at the North Spine of NTU, offering a variety of cuisines and dietary preferences:\n\n1. **The Crowded Bowl**: This eatery offers Asian and fusion dishes with a focus on healthy options. You can enjoy rice, salad, bowl, or pasta dishes here, with vegetarian and meat-free options available. Dine-in and takeaway services are offered. It's a great spot for a nutritious meal. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/bec86c3b29e24dee82b53bcd)\n\n2. **Subway**: Known for its western fast food and healthy options, Subway provides a variety of sandwiches, salads, and wraps. It is halal-certified and offers vegetarian options, making it a convenient choice for a quick, healthy lunch. Dine-in and takeaway are available. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/6c74fe2d76f24e95b0bc46ff)\n\n3. **QQ Rice**: This spot specializes in Asian fusion dishes such as rice rolls, bento, and porridge. With a focus on healthy eating, it provides vegetarian options and is perfect for a nutritious takeaway meal. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/152111b63b834d5595a33e8c)\n\n4. **McDonald's**: Offering a variety of western fast food options, including burgers, fries, salads, breakfast sets, and more. McDonald's is halal-certified and provides vegetarian options. Both dine-in and takeaway are available, making it a versatile choice for lunch. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/94a5cc7bca8640f5a6c6d876)\n\nThese options provide a range of choices to satisfy different tastes and dietary needs at this time of day."
+    },
+    {
+      "run": 19,
+      "query": "Find vegetarian food open on weekends",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For vegetarian food options available on weekends at NTU, you have several choices:\n\n1. **Subway at North Spine**:\n   Subway offers vegetarian options such as sandwiches, salads, and wraps which are suitable for a healthy meal. It is open on weekends from 11:00 to 19:00. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/6c74fe2d76f24e95b0bc46ff)\n\n2. **South Spine Food Court / Canteen B**:\n   This food court provides a wide range of vegetarian options with various cuisines like Taiwanese, Asian, Chinese, and more. It is open on Saturdays from 09:00 to 19:00. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/217b11b01aa847b1997f0d4a)\n\n3. **The Crowded Bowl at North Spine**:\n   Known for its healthy and vegetarian-friendly options, it serves dishes like rice bowls, salads, and pasta. It is open on Saturdays from 08:00 to 17:00. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/bec86c3b29e24dee82b53bcd)\n\nThese options provide a variety of vegetarian meals that can cater to different tastes and dietary preferences."
+    },
+    {
+      "run": 20,
+      "query": "Where can I get halal food near the Hive?",
+      "status_code": 200,
+      "success": true,
+      "llm_response": "For halal food options near The Hive, you can consider the following eateries located at the North Spine, which is a short walk from The Hive:\n\n1. **Mr Bean**: This outlet offers a variety of snacks and light meals that are halal certified. You can enjoy soy milk, pancakes, porridge, rice bowls, and more. It's a convenient option for both dine-in and takeaway. Plus, it has vegetarian options and some healthy choices. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/99ee632607d54ee0a87c2f5e).\n\n2. **The Soup Spoon Union**: If you're in the mood for something hearty, The Soup Spoon Union offers a range of soups, salads, rice dishes, sandwiches, and desserts, all halal certified. They focus on healthy options, making it a good choice for a nutritious meal. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/934624dcbc2c4025b81b8aec).\n\n3. **Gelare**: Known for its desserts and baked goods, Gelare also provides halal-certified meals including waffles, ice cream, and light bites. It's a great place for a sweet treat or a light meal. [View on map](https://maps.ntu.edu.sg/#/ntu/d386ffa80e4e46f286d17f08/poi/details/8c94abfa7f154743aba175d3).\n\nThese options ensure that you have a variety of choices, from light snacks to full meals, all within walking distance from The Hive."
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "success": 20,
+    "fail": 0,
+    "success_rate": 1.0
+  }
+}
